@@ -14,6 +14,14 @@ It is free, open source, has zero runtime dependencies, and collects no telemetr
 
 > **Independent project.** Super CLI is unofficial and is not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, GitHub, Google, or any other vendor. See the [third-party notices](TRADEMARKS.md).
 
+Prefer a dedicated launcher for a single agent? Standalone extensions are available for
+[Antigravity CLI](https://github.com/TheStreamCode/antigravity-cli-launcher),
+[Codex CLI](https://github.com/TheStreamCode/codex-cli-launcher),
+[GitHub Copilot CLI](https://github.com/TheStreamCode/github-copilot-cli-launcher),
+[Grok Build](https://github.com/TheStreamCode/grok-build-launcher),
+[Kilo CLI](https://github.com/TheStreamCode/vscode-kilo-cli-launcher) and
+[Kimi Code CLI](https://github.com/TheStreamCode/vscode-kimi-code-cli-launcher).
+
 ## Install
 
 Install Super CLI in VS Code from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=mikesoft.vscode-super-cli), or run:
