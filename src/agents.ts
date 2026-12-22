@@ -456,6 +456,19 @@ export const BUILTIN_AGENTS: readonly AgentDefinition[] = [
     versionCommand: onAllPlatforms('vibe --version'),
   },
   {
+    id: 'rovo-cli',
+    label: 'Rovo CLI',
+    command: onAllPlatforms('rovo'),
+    icon: 'terminal',
+    iconPath: {
+      light: 'media/agents/rovo-cli-light.svg',
+      dark: 'media/agents/rovo-cli-dark.svg',
+    },
+    installationDocumentationUrl: 'https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta',
+    updateCommand: onAllPlatforms('rovo upgrade'),
+    versionCommand: onAllPlatforms('rovo --version'),
+  },
+  {
     id: 'rovo',
     label: 'Rovo Dev CLI',
     command: onAllPlatforms('acli rovodev run'),
