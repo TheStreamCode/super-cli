@@ -312,6 +312,13 @@ test('brand icon theme treatments preserve contrast and the Mistral palette', ()
   for (const color of ['#FFAF01', '#FF8204', '#FA500F', '#E10500', '#C4001D']) {
     assert.ok(mistralLight.includes(color), color);
   }
+
+  const rovoCliLight = readText('media/agents/rovo-cli-light.svg');
+  const rovoCliDark = readText('media/agents/rovo-cli-dark.svg');
+  assert.equal(rovoCliLight, rovoCliDark);
+  for (const color of ['#1868db', '#6a9a23', '#af59e1', '#fca700']) {
+    assert.ok(rovoCliLight.includes(color), color);
+  }
 });
 
 test('documentation uses local images and VSIX packaging uses only .vscodeignore', () => {
