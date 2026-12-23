@@ -253,6 +253,11 @@ test('expanded CLI presets resolve their verified commands on every platform', (
       documentationUrl: 'https://github.com/mistralai/mistral-vibe#installation',
     },
     {
+      id: 'rovo-cli', label: 'Rovo CLI', command: 'rovo', updateCommand: 'rovo upgrade',
+      versionCommand: 'rovo --version',
+      documentationUrl: 'https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta',
+    },
+    {
       id: 'rovo', label: 'Rovo Dev CLI', command: 'acli rovodev run', updateCommand: undefined,
       versionCommand: 'acli --version',
       documentationUrl: 'https://support.atlassian.com/rovo/docs/install-and-run-rovo-dev-cli-on-your-device/',
@@ -358,6 +363,7 @@ test('built-ins expose only verified official installation documentation', () =>
     codebuff: 'https://www.codebuff.com/docs/help/quick-start',
     continue: 'https://docs.continue.dev/cli/quickstart',
     'mistral-vibe': 'https://github.com/mistralai/mistral-vibe#installation',
+    'rovo-cli': 'https://community.atlassian.com/forums/discussion/3315222/introducing-rovo-cli-beta',
     rovo: 'https://support.atlassian.com/rovo/docs/install-and-run-rovo-dev-cli-on-your-device/',
     codearts: 'https://support.huaweicloud.com/intl/en-us/qs-codeartsagent/codeartsagent_qs_0004.html',
     codebuddy: 'https://www.codebuddy.ai/docs/cli/installation',

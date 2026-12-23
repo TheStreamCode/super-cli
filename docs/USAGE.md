@@ -109,8 +109,11 @@ Windows, macOS, Linux, or WSL command variant.
 Claude Code, Codex CLI, GitHub Copilot CLI, Grok CLI, Kilo CLI, Kiro CLI, OpenClaw CLI, Antigravity
 CLI, OpenCode, Command Code, Cursor CLI, Droid CLI, Crush, Devin CLI, Hermes, MiMo Code, Pi, Kimi Code
 CLI, Qoder CLI, Qwen Code CLI, Amp, OpenClaude, Oh My Pi, goose, Auggie CLI, Cline CLI, Codebuff,
-Continue CLI, Mistral Vibe, Rovo Dev CLI, CodeArts Agent CLI, and CodeBuddy Code CLI out of the box,
+Continue CLI, Mistral Vibe, Rovo CLI, Rovo Dev CLI, CodeArts Agent CLI, and CodeBuddy Code CLI out of the box,
 plus any CLI you add in `settings.json`.
+
+Choose **Rovo CLI** (`rovo-cli`) for the standalone `rovo` command. **Rovo Dev CLI** (`rovo`)
+continues to launch `acli rovodev run`, so existing favorites and overrides keep working.
 
 ### Does Super CLI work on Windows, macOS, Linux, and WSL?
 

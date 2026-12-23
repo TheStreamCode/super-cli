@@ -294,7 +294,7 @@ test('every built-in has a safe, compact, unique packaged icon', () => {
   assert.match(attribution, /Project-drawn fallback/);
   for (const label of [
     'Amp', 'OpenClaude', 'Oh My Pi', 'goose', 'Auggie CLI', 'Cline CLI', 'Codebuff',
-    'Continue CLI', 'Mistral Vibe', 'Rovo Dev CLI', 'CodeArts Agent CLI', 'CodeBuddy Code CLI',
+    'Continue CLI', 'Mistral Vibe', 'Rovo CLI', 'Rovo Dev CLI', 'CodeArts Agent CLI', 'CodeBuddy Code CLI',
   ]) {
     assert.ok(attribution.includes(label), label);
   }
@@ -311,6 +311,13 @@ test('brand icon theme treatments preserve contrast and the Mistral palette', ()
   assert.equal(mistralLight, mistralDark);
   for (const color of ['#FFAF01', '#FF8204', '#FA500F', '#E10500', '#C4001D']) {
     assert.ok(mistralLight.includes(color), color);
+  }
+
+  const rovoCliLight = readText('media/agents/rovo-cli-light.svg');
+  const rovoCliDark = readText('media/agents/rovo-cli-dark.svg');
+  assert.equal(rovoCliLight, rovoCliDark);
+  for (const color of ['#1868db', '#6a9a23', '#af59e1', '#fca700']) {
+    assert.ok(rovoCliLight.includes(color), color);
   }
 });
 
