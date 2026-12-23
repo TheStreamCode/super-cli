@@ -6,64 +6,64 @@
 # Compiling against a newer Node API would contradict .nvmrc and CI.
 version: 2
 updates:
-- package-ecosystem: github-actions
+- package-ecosystem: "github-actions"
   directory: /
   schedule:
-    interval: weekly
-    day: monday
-    time: 07:00
-    timezone: Europe/Rome
+    interval: "weekly"
+    day: "monday"
+    time: "07:00"
+    timezone: "Europe/Rome"
   open-pull-requests-limit: 5
   commit-message:
-    prefix: ci
-    include: scope
+    prefix: "ci"
+    include: "scope"
   labels:
-  - dependencies
+    - dependencies
   groups:
     actions-minor-patch:
       applies-to: version-updates
       patterns:
-      - '*'
+        - "*"
       update-types:
-      - minor
-      - patch
+      - "minor"
+      - "patch"
     actions-security-fixes:
       applies-to: security-updates
       patterns:
-      - '*'
+        - "*"
       update-types:
-      - minor
-      - patch
-- package-ecosystem: npm
+      - "minor"
+      - "patch"
+- package-ecosystem: "npm"
   directory: /
   schedule:
-    interval: weekly
-    day: monday
-    time: 07:00
-    timezone: Europe/Rome
+    interval: "weekly"
+    day: "monday"
+    time: "07:00"
+    timezone: "Europe/Rome"
   open-pull-requests-limit: 5
   commit-message:
-    prefix: chore
-    include: scope
+    prefix: "chore"
+    include: "scope"
   labels:
-  - dependencies
+    - dependencies
   groups:
     npm-minor-patch:
       applies-to: version-updates
       patterns:
-      - '*'
+        - "*"
       update-types:
-      - minor
-      - patch
+      - "minor"
+      - "patch"
     npm-security-fixes:
       applies-to: security-updates
       patterns:
-      - '*'
+        - "*"
       update-types:
-      - minor
-      - patch
+      - "minor"
+      - "patch"
   ignore:
-  - dependency-name: '@types/vscode'
-  - dependency-name: '@types/node'
+  - dependency-name: "@types/vscode"
+  - dependency-name: "@types/node"
     update-types:
-    - version-update:semver-major
+      - "version-update:semver-major"
