@@ -1,43 +1,69 @@
-# Dependency updates. Grouped to keep pull request noise low.
+# Dependency update policy (managed consistently across TheStreamCode repositories).
+# Security updates open immediately when an advisory is published; version updates run weekly.
+# Groups: minor/patch version updates and minor/patch security fixes are grouped; major updates stay separate.
+# Notes preserved from the previous repository configuration:
+# @types/vscode must stay exactly aligned with engines.vscode.
+# Compiling against a newer Node API would contradict .nvmrc and CI.
 version: 2
 updates:
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "Europe/Rome"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "ci"
-    groups:
-      github-actions:
-        patterns: ["*"]
-
-  - package-ecosystem: "npm"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-      day: "monday"
-      time: "06:00"
-      timezone: "Europe/Rome"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "chore"
-      include: "scope"
-    groups:
-      npm-minor-patch:
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
-      security-fixes:
-        applies-to: security-updates
-        patterns:
-          - "*"
-    ignore:
-      # @types/vscode must stay exactly aligned with engines.vscode.
-      - dependency-name: "@types/vscode"
-      # Compiling against a newer Node API would contradict .nvmrc and CI.
-      - dependency-name: "@types/node"
-        update-types:
-          - "version-update:semver-major"
+- package-ecosystem: github-actions
+  directory: /
+  schedule:
+    interval: weekly
+    day: monday
+    time: 07:00
+    timezone: Europe/Rome
+  open-pull-requests-limit: 5
+  commit-message:
+    prefix: ci
+    include: scope
+  labels:
+  - dependencies
+  groups:
+    actions-minor-patch:
+      applies-to: version-updates
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+    actions-security-fixes:
+      applies-to: security-updates
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+- package-ecosystem: npm
+  directory: /
+  schedule:
+    interval: weekly
+    day: monday
+    time: 07:00
+    timezone: Europe/Rome
+  open-pull-requests-limit: 5
+  commit-message:
+    prefix: chore
+    include: scope
+  labels:
+  - dependencies
+  groups:
+    npm-minor-patch:
+      applies-to: version-updates
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+    npm-security-fixes:
+      applies-to: security-updates
+      patterns:
+      - '*'
+      update-types:
+      - minor
+      - patch
+  ignore:
+  - dependency-name: '@types/vscode'
+  - dependency-name: '@types/node'
+    update-types:
+    - version-update:semver-major
