@@ -8,13 +8,13 @@ One launcher. Every coding agent.
 
 ![Super CLI — one secure VS Code launcher for more than 30 AI coding-agent CLIs](media/social-preview.png)
 
-Launch Claude Code, OpenAI Codex CLI, GitHub Copilot CLI, Google Antigravity, OpenCode, and other AI coding agents from one VS Code sidebar and terminal, without replacing each CLI's official experience. It works on Windows, macOS, Linux, and WSL, and in any editor that supports the VS Code extension model.
+Launch Claude Code, OpenAI Codex CLI, GitHub Copilot CLI, Google Antigravity, OpenCode, and other AI coding agents from one VS Code sidebar and terminal, without replacing each CLI's official experience. It works on Windows, macOS, Linux, WSL, and any editor supporting the VS Code extension model.
 
 It is free, open source, has zero runtime dependencies, and collects no telemetry.
 
 > **Independent project.** Super CLI is unofficial and is not affiliated with, endorsed by, or sponsored by Anthropic, OpenAI, GitHub, Google, or any other vendor. See the [third-party notices](TRADEMARKS.md).
 
-Prefer a dedicated launcher for a single agent? Standalone extensions are available for
+Dedicated single-agent launchers:
 [Antigravity CLI](https://github.com/TheStreamCode/antigravity-cli-launcher),
 [Codex CLI](https://github.com/TheStreamCode/codex-cli-launcher),
 [GitHub Copilot CLI](https://github.com/TheStreamCode/github-copilot-cli-launcher),
@@ -45,7 +45,7 @@ Commands run in a native integrated terminal rooted at the workspace folder; Sup
 
 - **One launcher for every agent.** The activity bar lists configured agents grouped as Running, Favorites, Ready, and Setup required, in alphabetical order. The editor toolbar button and **Super CLI: Launch Coding Agent** open a quick pick of the same list.
 - **Favorites, one keystroke.** Star agents from the sidebar or the launcher, then press `Ctrl+Alt+A` (`Cmd+Alt+A` on macOS; remappable). One favorite launches directly, several open a scoped quick pick, and none opens the full picker.
-- **Running sessions, live.** A Running group appears as soon as an agent launches, with duration, reveal, restart, stop, and Stop All actions. Status follows terminal lifecycle events and never reads terminal content.
+- **Running sessions, live.** A Running group appears as soon as an agent launches, with duration, reveal, restart, stop and Stop All actions, tracked only through terminal lifecycle events.
 - **Survives a window reload.** VS Code reconnects the terminals and Super CLI adopts them back, marking recovered sessions as reconnected rather than inventing a duration.
 - **Agent Manager and Agent Doctor.** Choose visible built-ins and run a bounded local version check. Agent Doctor performs no network checks and its report excludes environment variables, PATH contents, launch commands, and raw output.
 - **Updates from the sidebar.** Updatable agents show an update button. **Super CLI: Update All Agents** runs every update in sequence in a single cancellable terminal, skipping agents missing from PATH.
@@ -107,7 +107,7 @@ npm run audit
 
 `npm run check` compiles strict TypeScript, runs unit and Extension Development Host smoke tests, and performs the `vsce ls` packaging dry run. There is no separate linter: `tsc --strict` with `noUnusedLocals` and `noUnusedParameters` is the static gate. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for conventions.
 
-For a release candidate, run `npm run audit`, `npm run check`, then `npm run package` for a verified `.vsix`. Pushing the matching `v<version>` tag triggers the release workflow. Marketplace and Open VSX publication are separate owner steps; credentials must never be committed. Full checklist: [`CONTRIBUTING.md`](CONTRIBUTING.md#release-checklist-maintainers).
+For a release candidate, run `npm run audit`, `npm run check`, then `npm run package`. Pushing the matching tag triggers the release workflow; Marketplace and Open VSX publication remain separate owner steps. Full checklist: [`CONTRIBUTING.md`](CONTRIBUTING.md#release-checklist-maintainers).
 
 ## Support
 
@@ -124,4 +124,3 @@ MIT License — see [`LICENSE`](LICENSE).
 ---
 
 Maintained by [Michael Gasperini (Mikesoft)](https://mikesoft.it).
-If this project is useful to you, consider [sponsoring its maintenance](https://github.com/sponsors/TheStreamCode).
