@@ -13,6 +13,6 @@ Please include:
 - The relevant status from **Super CLI: Run Agent Doctor** (the report already excludes environment values)
 - Relevant terminal output, without secrets or authentication tokens
 
-For non-public support questions, contact the maintainer at `info@mikesoft.it` or through [mikesoft.it](https://mikesoft.it).
+For non-public support questions, contact the maintainer at `michael@mikesoft.it` or through [mikesoft.it](https://mikesoft.it).
 
 This project is maintained independently and cannot provide official support for the third-party coding agents it launches.

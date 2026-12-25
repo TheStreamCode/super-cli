@@ -9,7 +9,7 @@ version when possible; older releases may be asked to upgrade before a fix is ev
 
 Please do not report security vulnerabilities through public GitHub issues. Use GitHub's
 [private vulnerability reporting](https://github.com/TheStreamCode/super-cli/security/advisories/new)
-or email `info@mikesoft.it` with a clear description, the affected version, reproduction steps, and
+or email `michael@mikesoft.it` with a clear description, the affected version, reproduction steps, and
 the impact you observed. Remove credentials, tokens, and unrelated personal data from the report.
 
 The maintainer will acknowledge the report, validate it privately, and coordinate disclosure after a

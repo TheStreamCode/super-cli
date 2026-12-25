@@ -14,22 +14,17 @@ All notable changes to this project are documented here. The format is based on
 
 ### Changed
 
-- Grouped npm security updates in Dependabot so related transitive advisories can satisfy the
-  repository-wide audit gate in one pull request.
-- Refreshed the GitHub presentation with a branded social preview, concise status badges, a stronger
-  product-first README introduction, and clearer release-installation guidance.
-- Added a tag-driven GitHub release workflow that verifies the version, rebuilds the VSIX, and
-  publishes the artifact together with its SHA-256 checksum.
+- GitHub releases now publish the rebuilt VSIX together with its SHA-256 checksum.
+- Updated the extension README with a concise product overview and clearer installation guidance.
 
 ### Fixed
 
 - Corrected the CodeBuddy Code CLI self-update command from `codebuddy upgrade` to the documented
   `codebuddy update`.
-- Canonicalized agent command arguments against effective user-global configuration and limited stop
-  and restart actions to sessions owned by the current extension host, preventing crafted command
-  arguments from supplying alternate commands, environment values, URLs, or terminals.
-- Updated four vulnerable development-only transitive packages used by the VSIX toolchain:
-  `brace-expansion`, `fast-uri`, `js-yaml`, and `undici`.
+- Hardened how agent commands resolve: arguments now come from the effective user-global
+  configuration, and stop and restart apply only to sessions owned by the current window.
+- Updated development-only transitive packages used by the packaging toolchain (`brace-expansion`,
+  `fast-uri`, `js-yaml` and `undici`) to patched versions.
 
 ## [1.11.0] - 2026-08-02
 
@@ -62,62 +57,36 @@ All notable changes to this project are documented here. The format is based on
 
 ### Changed
 
-- Documented the disposable-ownership rule, the opt-in output capture, and the terminal-close
-  cancellation in `AGENTS.md`, and recorded the fixes in the security review log.
-- Kept Dependabot updates for Node types within the supported Node 22 runtime line.
-- Packaging now verifies the embedded publisher, extension name, and version before an artifact can
-  be used for a release, and the Windows release guidance distinguishes `code.cmd` from `Code.exe`.
-
-### Internal
-
-- Added regression coverage: two `package.json`-style source checks pinning the single activation
-  registration and the single output-capture opt-in, plus a deterministic terminal-close case in the
-  Windows integration leg.
-- Made the fallback assertion independent of the headless xterm renderer while retaining a real
-  terminal-close regression case.
+- Release packages now verify the embedded publisher, extension name and version before publication.
+- Kept dependency updates for Node types within the supported Node 22 runtime line.
 
 ## [1.9.3] - 2026-08-01
 
-### Added
-
-- Added explicit type-check and dependency-audit scripts, weekly Dependabot coverage for npm and
-  GitHub Actions, and a pinned npm install-script approval policy. Updated `actions/setup-node` to
-  its current major release while retaining immutable action references.
-
 ### Changed
 
-- Expanded the README and agent guidance with requirements, quick start, environment handling,
-  development commands, build steps, release distribution, and supply-chain conventions.
-- Updated the locked Node.js type definitions within the existing Node 22 compatibility range.
+- Expanded the README with requirements, quick start, environment handling and development commands.
 
 ### Fixed
 
-- Restricted external installation documentation to credential-free HTTPS URLs and rejected unknown
-  custom-agent settings at the configuration-schema boundary.
+- Restricted external installation documentation opens to credential-free HTTPS URLs and rejected
+  unknown custom-agent settings at the configuration-schema boundary.
 - Isolated Agent Doctor runner failures so one malformed or unavailable version command cannot abort
   the complete report.
 - Made executable detection honor each custom agent's configured environment overrides.
-- Removed the integration suite's remaining dependency on `vscode.window.terminals` array order by
-  matching newly created terminals by identity and name.
-- Excluded local environment files, logs, coverage output, and generated VSIX files from packages.
+- Excluded local environment files, logs, coverage output and generated VSIX files from packages.
 
 ## [1.9.2] - 2026-08-01
 
 ### Fixed
 
-- Updated the VS Code integration-test harness for the current macOS app executable layout, restoring
-  CI on Apple Silicon runners after the legacy `Electron` compatibility path was removed upstream.
 - Preserved a favorite when its built-in preset is hidden but a custom agent override with the same
   id remains available.
 - Escaped backslashes before Markdown delimiters in Agent Doctor reports, preventing version output
   from breaking the generated table.
-- Repaired corrupted shell code fences in the contributor guide and added a regression check for
-  hidden control characters in repository documentation.
 
 ### Changed
 
-- Hardened GitHub Actions with immutable action references, concurrency controls, and job timeouts;
-  clarified the contributor, pull-request, conduct, and private security-reporting guidance.
+- Clarified the contributor, pull-request, conduct and private security-reporting guidance.
 
 ## [1.9.1] - 2026-07-27
 
@@ -198,11 +167,6 @@ All notable changes to this project are documented here. The format is based on
   An agent configured with its own `env` still gets a dedicated terminal, so its update keeps running
   exactly as configured.
 - The completion summary now reports failures and early stops, not just the success count.
-
-### Internal
-
-- Unified the sidebar tree and quick pick onto one `buildAgentGroups`, replacing two grouping
-  functions that had become identical implementations of the same logic.
 
 ## [1.6.0] - 2026-07-25
 
@@ -350,7 +314,7 @@ All notable changes to this project are documented here. The format is based on
 - Extended custom agent configuration with adaptive `versionCommand` values for Windows, macOS, and
   Linux.
 
-## [0.9.0]
+## [0.9.0] - 2026-07-18
 
 ### Added
 
@@ -365,8 +329,8 @@ All notable changes to this project are documented here. The format is based on
 - Replaced the inconsistent legacy artwork with the unified Router S identity across the Marketplace,
   activity bar, and editor toolbar, with larger optical sizing and color toolbar variants for light
   and dark themes.
-- Refreshed the README, support guidance, brand-asset reference, citation metadata, and product
-  screenshots to match the current agent groups, settings, icons, and Router S identity.
+- Updated the README, support guidance, citation metadata and product screenshots to match the
+  current agent groups, settings, icons and Router S identity.
 - Built-in and user-defined launch/update commands now resolve explicitly for Windows, macOS, or
   Linux. Existing cross-platform string commands remain supported, and WSL selects the Linux variant.
 - Reorganized the sidebar and launcher into favorite, ready, unknown, and setup-required states;
@@ -374,7 +338,7 @@ All notable changes to this project are documented here. The format is based on
 - Missing CLIs now offer their setup guide before launch, and terminal-integrated updates report
   completion or failure with a direct return to the update terminal.
 
-## [0.8.3]
+## [0.8.3] - 2026-07-14
 
 ### Changed
 
@@ -388,13 +352,13 @@ All notable changes to this project are documented here. The format is based on
 - Super CLI no longer runs npm installers, remote shell installers, or shell/profile modifications for
   agent CLIs.
 
-## [0.8.2]
+## [0.8.2] - 2026-07-13
 
 ### Changed
 
-- Improved legal documentation, trademark notices, third-party terms references, and metadata cleanup.
+- Clarified trademark notices, third-party terms and product metadata.
 
-## [0.8.1]
+## [0.8.1] - 2026-07-10
 
 ### Changed
 
@@ -405,137 +369,148 @@ All notable changes to this project are documented here. The format is based on
 
 - Resolved npm security vulnerabilities via `npm audit fix`.
 
-## [0.8.0]
+## [0.8.0] - 2026-06-19
 
-- **Added Pi to the built-in agent presets.** Pi (Pi Coding Agent) installs via the official npm
-  package `@earendil-works/pi-coding-agent` (`pi` binary), with guided install and the official
-  `pi update` command.
+### Added
 
-## [0.7.3]
+- **Pi** (Pi Coding Agent) is now a built-in agent preset. Pi installs via the official npm package `@earendil-works/pi-coding-agent` (`pi` binary), with guided install and the official `pi update` command.
 
-- **Fixed the Droid install command.** The `droid` built-in now installs the official scoped npm
-  package `@factory/cli` (which provides the `droid` binary) instead of the incorrect unscoped
-  `droid` package.
-- **Raised the minimum VS Code version to `^1.93.0`**, the actual floor for the terminal shell
-  integration APIs the extension uses (the manifest previously declared `^1.86.0`).
-- **Added** `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md`, and `TRADEMARKS.md` governance documents,
-  and compiled against the `ES2022` target. No functional changes beyond the Droid fix.
+## [0.7.3] - 2026-06-19
 
-## [0.7.2]
+### Fixed
 
-- **Docs.** README updated to reflect 0.7.1: Cursor, Grok and Hermes now install natively on Windows
-  (PowerShell), and Cursor, OpenCode and Droid show an update button. No functional changes.
+- **Droid install command.** The `droid` built-in now installs the official scoped npm package `@factory/cli` (which provides the `droid` binary) instead of the incorrect unscoped `droid` package.
 
-## [0.7.1]
+### Changed
 
-- **Verified every built-in CLI against current official sources** and completed the install/update
-  presets:
-  - **Native Windows installers** added for **Cursor**, **Grok**, and **Hermes** (these now ship a
-    PowerShell installer upstream, so guided install works on native Windows, not only under WSL).
-  - **Update buttons** added for **Cursor** (`cursor-agent update`), **OpenCode** (`opencode upgrade`),
-    and **Droid** (`droid update`), which now expose official update commands.
-- No changes to commands or package names — claude, codex, copilot, kilo, crush (`@charmland/crush`),
-  command-code, antigravity, droid (`droid`), and mimo were all confirmed correct.
+- Raised the minimum VS Code version to `^1.93.0`, the actual floor for the terminal shell integration APIs the extension uses (the manifest previously declared `^1.86.0`).
+- Added `CONTRIBUTING.md`, `SECURITY.md`, `SUPPORT.md` and `TRADEMARKS.md` governance documents, and compiled against the `ES2022` target.
 
-## [0.7.0]
+## [0.7.2] - 2026-06-13
 
-- **Favorite agent.** Mark an agent as your favorite with the star button next to it in the
-  sidebar, and launch it from anywhere with **`Ctrl+Alt+A`** (`Cmd+Alt+A` on macOS; remappable in
-  Keyboard Shortcuts). When no favorite is set, the shortcut opens the picker and offers to remember
-  your choice. Stored in the new `superCli.favoriteAgent` setting.
-- **Install-status indicator.** Agents whose CLI isn't found on your `PATH` are shown dimmed and
-  marked *not installed* (best-effort, no process spawned). Not shown under `superCli.useWsl`, since
-  the Windows `PATH` doesn't reflect what's installed inside WSL.
+### Changed
 
-## [0.6.2]
+- Updated the README to reflect 0.7.1: Cursor, Grok and Hermes install natively on Windows (PowerShell), and Cursor, OpenCode and Droid show an update button.
 
-- Added an **Open VSX** badge to the README (Super CLI is published on Open VSX for Cursor, Windsurf, VSCodium, and Gitpod users).
-- Unified the `LICENSE` copyright holder to **Michael Gasperini (Mikesoft)**. No functional changes.
+## [0.7.1] - 2026-06-13
 
-## [0.6.1]
+### Added
 
-- Marketplace discoverability: added the **AI** and **Chat** categories, a more descriptive title and
-  summary, reordered keywords, and a **FAQ** in the README. No functional changes.
+- Native Windows installers for **Cursor**, **Grok** and **Hermes**, which now ship a PowerShell installer upstream, so guided install works on native Windows and not only under WSL.
+- Update buttons for **Cursor** (`cursor-agent update`), **OpenCode** (`opencode upgrade`) and **Droid** (`droid update`).
 
-## [0.6.0]
+### Changed
 
-- **Per-agent Update button.** Each sidebar agent that has a known update command now shows an update
-  button next to Launch, which runs the CLI's official update (e.g. `codex update`, `copilot update`,
-  `kilo upgrade`, `hermes update`, `claude update`, npm reinstall for Crush). CLIs that update
-  themselves (OpenCode, Cursor, Droid, MiMo Code, Command Code) don't show one.
+- Verified every built-in CLI against current official sources and completed the install and update presets. Commands and package names for claude, codex, copilot, kilo, crush (`@charmland/crush`), command-code, antigravity, droid and mimo were confirmed correct.
+
+## [0.7.0] - 2026-06-12
+
+### Added
+
+- **Favorite agent.** Mark an agent as your favorite with the star button next to it in the sidebar, and launch it from anywhere with **`Ctrl+Alt+A`** (`Cmd+Alt+A` on macOS; remappable in Keyboard Shortcuts). When no favorite is set, the shortcut opens the picker and offers to remember your choice. Stored in the new `superCli.favoriteAgent` setting.
+- **Install-status indicator.** Agents whose CLI is not found on your `PATH` are shown dimmed and marked *not installed* (best-effort, no process spawned). Not shown under `superCli.useWsl`, since the Windows `PATH` does not reflect what is installed inside WSL.
+
+## [0.6.2] - 2026-06-12
+
+### Changed
+
+- Added an **Open VSX** badge to the README for Cursor, Windsurf, VSCodium and Gitpod users.
+- Unified the `LICENSE` copyright holder to **Michael Gasperini (Mikesoft)**.
+
+## [0.6.1] - 2026-06-12
+
+### Changed
+
+- Improved Marketplace discoverability: added the **AI** and **Chat** categories, a more descriptive title and summary, reordered keywords and added a **FAQ** to the README.
+
+## [0.6.0] - 2026-06-12
+
+### Added
+
+- **Per-agent Update button.** Each sidebar agent with a known update command shows an update button next to Launch, which runs the CLI's official update (for example `codex update`, `copilot update`, `kilo upgrade`, `hermes update`, `claude update`, npm reinstall for Crush). CLIs that update themselves (OpenCode, Cursor, Droid, MiMo Code, Command Code) do not show one.
 - New `updateCommand` agent field carrying each CLI's official update command.
-- **Removed the `superCli.autoUpdate` setting** (added in 0.5.0): updating is now manual via the
-  Update button, since most CLIs already self-update.
-- **`superCli.useWsl`** (new): on Windows, open agents in a WSL terminal (native VS Code support);
-  under WSL the agents use their Unix install/update commands.
+- **`superCli.useWsl`**: on Windows, open agents in a WSL terminal (native VS Code support); under WSL the agents use their Unix install and update commands.
 
-## [0.5.0]
+### Changed
 
-- New `superCli.autoUpdate` setting (default on): each coding agent CLI is updated to its latest
-  version on launch — `npm install -g` for npm CLIs, or the official installer script for the others —
-  before it starts. Turn it off to launch without updating.
+- Removed the `superCli.autoUpdate` setting added in 0.5.0; updating is now manual through the Update button, since most CLIs already self-update.
 
-## [0.4.1]
+## [0.5.0] - 2026-06-11
 
-- Claude Code no longer auto-installs its companion IDE extension when launched from Super CLI. The
-  launcher sets Claude Code's official `CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL` environment variable on the
-  agent's terminal — in keeping with Super CLI's "one extension for every CLI" philosophy.
+### Added
+
+- New `superCli.autoUpdate` setting (default on): each coding agent CLI is updated to its latest version on launch, using `npm install -g` for npm CLIs or the official installer script for the others, before it starts. Turn it off to launch without updating.
+
+## [0.4.1] - 2026-06-11
+
+### Added
+
 - New optional agent field `env` to set environment variables for an agent's terminal.
 
-## [0.4.0]
+### Changed
 
-- Added **Cursor CLI** (`cursor-agent`), **Droid CLI** (`droid`), **Crush** (`crush`), **Hermes**
-  (`hermes`), and **MiMo Code** (`mimo`) to the built-in agent presets.
-- Command Code no longer installs its companion editor extension when launched from Super CLI.
-  In keeping with Super CLI's "one extension for every CLI" philosophy, the launcher sets
-  `autoInstallExtension: false` in `~/.commandcode/config.json` (Command Code's own official opt-out)
-  before launching it — added only if you have not set the value yourself.
-- New optional agent field `ensureConfig` to ensure a CLI's JSON config contains certain keys before
-  launch (existing keys are never overwritten).
+- Claude Code no longer auto-installs its companion IDE extension when launched from Super CLI. The launcher sets Claude Code's official `CLAUDE_CODE_IDE_SKIP_AUTO_INSTALL` environment variable on the agent's terminal.
 
-## [0.3.2]
+## [0.4.0] - 2026-06-11
 
-- Added a GitHub Sponsors link on the repository and the Marketplace listing.
-- Added sidebar and settings screenshots to the README.
-- Tidied documentation and metadata: keywords aligned to the built-in agents, and the per-OS
-  `installCommand` form is now documented.
+### Added
 
-## [0.3.1]
+- Added **Cursor CLI** (`cursor-agent`), **Droid CLI** (`droid`), **Crush** (`crush`), **Hermes** (`hermes`) and **MiMo Code** (`mimo`) to the built-in agent presets.
+- New optional agent field `ensureConfig` to ensure a CLI's JSON config contains certain keys before launch; existing keys are never overwritten.
 
-- **Command Code** now launches with the `command-code` command instead of `cmd`, which Windows
-  intercepts as the built-in Command Prompt. The new command works on Windows, macOS, Linux, and WSL.
+### Changed
 
-## [0.3.0]
+- Command Code no longer installs its companion editor extension when launched from Super CLI. The launcher sets `autoInstallExtension: false` in `~/.commandcode/config.json` (Command Code's official opt-out) before launching it, only if you have not set the value yourself.
+
+## [0.3.2] - 2026-06-11
+
+### Added
+
+- GitHub Sponsors link on the repository and the Marketplace listing.
+- Sidebar and settings screenshots in the README.
+
+### Changed
+
+- Aligned keywords to the built-in agents and documented the per-OS `installCommand` form.
+
+## [0.3.1] - 2026-06-11
+
+### Fixed
+
+- **Command Code** now launches with the `command-code` command instead of `cmd`, which Windows intercepts as the built-in Command Prompt. The new command works on Windows, macOS, Linux and WSL.
+
+## [0.3.0] - 2026-06-11
+
+### Added
 
 - Added **Command Code** (`cmd`, npm `command-code`) to the built-in presets.
-- **Removed Gemini CLI**: Google retired it on June 18, 2026 in favor of **Antigravity CLI**, which is
-  already included. Antigravity now uses Gemini's former icon.
 - **Grok** and **Antigravity** now offer a guided install using their official installer scripts.
-- `installCommand` can now be OS-specific: it accepts either a string (cross-platform, e.g. npm) or an
-  object with `unix` and `windows` keys. The guided install runs the resolved command directly in a
-  terminal after the confirmation dialog.
+- `installCommand` can now be OS-specific: it accepts either a string (cross-platform, for example npm) or an object with `unix` and `windows` keys. The guided install runs the resolved command directly in a terminal after the confirmation dialog.
 
-## [0.2.1]
+### Changed
 
-- **Kilo** now installs from its official npm package (`@kilocode/cli`), so it joins the guided-install
-  flow. Grok and Antigravity are distributed as standalone binaries (no official npm package), so they
-  keep launching without an auto-install offer.
+- **Removed Gemini CLI**: Google retired it on June 18, 2026 in favor of **Antigravity CLI**, which is already included. Antigravity now uses Gemini's former icon.
 
-## [0.2.0]
+## [0.2.1] - 2026-06-11
+
+### Changed
+
+- **Kilo** now installs from its official npm package (`@kilocode/cli`), so it joins the guided-install flow. Grok and Antigravity are distributed as standalone binaries (no official npm package), so they keep launching without an auto-install offer.
+
+## [0.2.0] - 2026-06-11
+
+### Added
 
 - Added **OpenCode** to the built-in agent presets.
-- Built-in CLIs that install from npm (Claude Code, Codex, Copilot, Gemini, OpenCode) now offer a
-  guided install with their official command when the command is not found. Grok, Kilo, and
-  Antigravity use OS-specific shell installers and are not auto-offered; add a custom `installCommand`
-  for your platform if you want one.
+- Built-in CLIs that install from npm (Claude Code, Codex, Copilot, Gemini, OpenCode) now offer a guided install with their official command when the command is not found. Grok, Kilo and Antigravity use OS-specific shell installers and are not auto-offered; add a custom `installCommand` for your platform if you want one.
 
-## [0.1.0]
+## [0.1.0] - 2026-06-11
+
+### Added
 
 - Initial release.
 - Unified launcher for coding agent CLIs with a **Super CLI** sidebar view and a quick-pick command.
 - Built-in presets: Claude Code, Codex, GitHub Copilot CLI, Gemini, Grok, Kilo, Antigravity.
-- User-extensible agent registry via the `superCli.agents` setting, with id-based overrides of the
-  built-ins.
-- Native integrated terminal launch with cross-platform missing-command detection and optional
-  guided install.
-- Themed monochrome activity-bar icon and a full-color toolbar/Marketplace icon.
+- User-extensible agent registry via the `superCli.agents` setting, with id-based overrides of the built-ins.
+- Native integrated terminal launch with cross-platform missing-command detection and optional guided install.
+- Themed monochrome activity-bar icon and a full-color toolbar and Marketplace icon.

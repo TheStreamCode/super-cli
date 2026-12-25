@@ -1,10 +1,7 @@
 # Third-Party Notices and Trademarks
 
-Super CLI is independent and unofficial. It is not affiliated with or endorsed
-by [Chutes](https://chutes.ai/), and is not sponsored by Chutes or any other
-provider of referenced CLIs, editors, or services. No Chutes logos or other
-Chutes brand assets are included in this project.
-Chutes' [Terms of Service](https://chutes.ai/terms) apply to use of Chutes.
+Super CLI is independent and unofficial. It is not affiliated with or endorsed by any provider of
+referenced CLIs, editors, or services.
 
 The third-party names used solely to identify launchable CLIs or compatible
 editors and services include Anthropic and Claude Code; OpenAI and Codex;

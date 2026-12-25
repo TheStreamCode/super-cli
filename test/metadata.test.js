@@ -378,8 +378,6 @@ test('documentation uses local images and VSIX packaging uses only .vscodeignore
   assert.match(troubleshooting, /Sessions in another window are not listed/);
   assert.match(contributing, /npm ci/);
   assert.match(contributing, /media\/agents\/ATTRIBUTION\.md/);
-  assert.match(notices, /not affiliated with or endorsed\s+by \[Chutes\]\(https:\/\/chutes\.ai\/\)/i);
-  assert.match(notices, /\[Terms of Service\]\(https:\/\/chutes\.ai\/terms\)/);
   assert.equal(nodeVersion, '22');
 });
 

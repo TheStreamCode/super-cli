@@ -1,7 +1,1 @@
-# Ownership of first-party sources and documentation.
-# Dependency manifests, lockfiles and GitHub workflows are intentionally unowned so
-# Dependabot pull requests do not request a maintainer review on every update.
-/docs/ @TheStreamCode
-/scripts/ @TheStreamCode
-/src/ @TheStreamCode
-/test/ @TheStreamCode
+* @TheStreamCode
